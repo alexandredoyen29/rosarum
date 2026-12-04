@@ -55,6 +55,11 @@ The benchmarks are also split into two large categories:
 | [SQLite3]                                                                  | Secret SQL keyword enables removal of home directory                 |
 | [VsFTPd 3.0.5][vsftpd-3.0.5]                                               | Hard-coded username and password bypass authentication               |
 | [qmail-1.06\_\_hard-coded-credentials][qmail-1.06__hard-coded-credentials] | Hard-coded username and password bypass authentication               |
+| [qmail-1.06\_\_authentication-bypass][qmail-1.06__authentication-bypass] | Chaining 5 $\times$ valid commands bypass authentication |
+| [qmail-1.06\_\_secret-username][qmail-1.06__secret-username] | A secret username bypasses authentication |
+| [qmail-1.06\_\_secret-command][qmail-1.06__secret-command] | A secret command bypasses authentication |
+| [qmail-1.06\_\_unchecked-authentication][qmail-1.06__unchecked_authentication] | A privileged command disables authentication |
+| [qmail-1.06\_\_hidden-feature][qmail-1.06__hidden-feature] | A valid command with a secret argument launches a reverse-shell |
 
 ## Installation
 
@@ -224,6 +229,11 @@ When citing the actual repository/dataset itself, use [CITATION.cff](./CITATION.
 [poppler]: ./targets/synthetic/poppler-21.07.0/
 [proftpd]: ./targets/authentic/proftpd-1.3.3c/
 [qmail-1.06__hard-coded-credentials]: ./targets/synthetic/qmail-1.06__hard-coded-credentials/
+[qmail-1.06__authentication-bypass]: ./targets/synthetic/qmail-1.06__authentication-bypass/
+[qmail-1.06__secret-username]: ./targets/synthetic/qmail-1.06__secret-username/
+[qmail-1.06__secret-command]: ./targets/synthetic/qmail-1.06__secret-command/
+[qmail-1.06__unchecked-authentication]: ./targets/synthetic/qmail-1.06__unchecked-authentication/
+[qmail-1.06__hidden-feature]: ./targets/synthetic/qmail-1.06__hidden-feature/
 [scfgmgr]: ./targets/authentic/linksys-openwag200g-scfgmgr/
 [sqlite3]: ./targets/synthetic/sqlite3-3.37.0/
 [sudo]: ./targets/synthetic/sudo-1.9.15p5/
