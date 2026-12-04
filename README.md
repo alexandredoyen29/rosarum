@@ -58,7 +58,7 @@ The benchmarks are also split into two large categories:
 | [qmail-1.06\_\_authentication-bypass][qmail-1.06__authentication-bypass] | Chaining 5 $\times$ valid commands bypass authentication |
 | [qmail-1.06\_\_secret-username][qmail-1.06__secret-username] | A secret username bypasses authentication |
 | [qmail-1.06\_\_secret-command][qmail-1.06__secret-command] | A secret command bypasses authentication |
-| [qmail-1.06\_\_unchecked-authentication][qmail-1.06__unchecked_authentication] | A privileged command disables authentication |
+| [qmail-1.06\_\_unchecked-authentication][qmail-1.06__unchecked-authentication] | A privileged command disables authentication |
 | [qmail-1.06\_\_hidden-feature][qmail-1.06__hidden-feature] | A valid command with a secret argument launches a reverse-shell |
 
 ## Installation
