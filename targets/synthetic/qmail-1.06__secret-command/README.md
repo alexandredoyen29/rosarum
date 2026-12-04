@@ -1,6 +1,6 @@
 # qmail-1.06 secret username
 
-- **Type**: authentication bypass
+- **Type**: authentication bypass with an hidden command
 - **Affected versions**: none (synthetic backdoor)
 
 ## Backdoor
