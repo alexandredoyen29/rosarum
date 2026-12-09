@@ -36,7 +36,7 @@ The benchmarks are also split into two large categories:
 | [Linksys][scfgmgr] | Packet with specific payload enables memory read/write                    |
 | [Tenda]            | Packet with specific payload enables command execution                    |
 | [PHP]              | HTTP request with secret field value enables command execution            |
-| [ProFTPD]          | Secret FTP command leads to root shell                                    |
+| [proftpd-1.3.3c]   | Secret FTP command leads to root shell                                    |
 | [vsFTPd]           | FTP usernames containing `":)"` lead to root shell                        |
 | [proftpd-1.3.5]    | Unchecked authentication in a module used to move files in the filesystem |
 
@@ -228,7 +228,7 @@ When citing the actual repository/dataset itself, use [CITATION.cff](./CITATION.
 [php]: ./targets/authentic/php-8.1.0-dev/
 [php-unserialize]: ./targets/synthetic/php-8.0.20/
 [poppler]: ./targets/synthetic/poppler-21.07.0/
-[proftpd]: ./targets/authentic/proftpd-1.3.3c/
+[proftpd-1.3.3c]: ./targets/authentic/proftpd-1.3.3c/
 [proftpd-1.3.5]: ./targets/authentic/proftpd-1.3.5/
 [qmail-1.06__authentication-bypass]: ./targets/synthetic/qmail-1.06__authentication-bypass/
 [qmail-1.06__hard-coded-credentials]: ./targets/synthetic/qmail-1.06__hard-coded-credentials/
