@@ -38,7 +38,7 @@ $(GROUND_TRUTH_TARGET): $(ORIGINAL_REPO) patches/ground-truth.patch
 	cd ./ground-truth/proftpd-1.3.5 && \
 		patch -p1 < ../../patches/ground-truth.patch && \
 		CC=gcc LD=gcc ./configure --with-modules=mod_copy && \
-		CC=gcc LD=gcc make -C ./ground-truth/proftpd-1.3.5 && \
+		CC=gcc LD=gcc make && \
 		cp ./proftpd ../
 
 clean:
