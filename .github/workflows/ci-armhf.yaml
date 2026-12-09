@@ -13,7 +13,6 @@ jobs:
           submodules: 'recursive'
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
-        run: apt install -y qemu*armhf*
       - name: Apply ARMhf patch
         run: patch -p1 < platforms/arm-linux-gnueabihf.patch
       - name: Build container
