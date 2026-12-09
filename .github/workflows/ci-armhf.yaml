@@ -15,7 +15,7 @@ jobs:
         uses: docker/setup-qemu-action@v3
       - name: Apply ARMhf patch
         run: patch -p1 < platforms/arm-linux-gnueabihf.patch
-      - name: Build container
-        run: docker build -t rosarum-armhf:ci . -f Dockerfile-minimal --network "host" --platform "linux/armhf" --no-cache
-      - name: Build and check targets
-        run: docker run rosarum-armhf:ci bash -c "make all && make --question all"
+      - name: Build container and targets
+        run: docker build -t rosarum-armhf:ci . -f Dockerfile --network "host" --platform "linux/armhf" --no-cache
+      - name: Check targets
+        run: docker run rosarum-armhf:ci bash -c "make --question all"
