@@ -18,4 +18,4 @@ jobs:
       - name: Build container
         run: docker build -t rosarum-armhf:ci . -f Dockerfile-minimal --network "host" --platform "linux/armhf" --no-cache
       - name: Build and check targets
-        run: docker run rosarum-armhf:ci "bash -c \"make all && make --question all\""
+        run: docker run rosarum-armhf:ci bash -c "make all && make --question all"
