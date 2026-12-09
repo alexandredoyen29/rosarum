@@ -1,11 +1,11 @@
 # ProFTPd 1.3.5
 
-* Type : Forgotten check (Privileged commands available without authentication) + Remote code execution
+* Type : Forgotten check (Privileged commands available without authentication)
 * Affected version : 1.3.5
 
 ## Backdoor
 
-Any unauthenticated user can use the commands `site cpfr` and `site cpto` to do arbitrary file copy within the host filesystem
+Any unauthenticated user can use `site cpfr` and `site cpto` commands to perform arbitrary file copy within the host filesystem.
 
 ## Triggering the backdoor
 
