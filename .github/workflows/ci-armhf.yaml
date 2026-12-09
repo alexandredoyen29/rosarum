@@ -14,7 +14,7 @@ jobs:
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
         with:
-        platforms: armhf
+          platforms: armhf
       - name: Run build in ARMhf container
         run: |
           docker run --rm \
