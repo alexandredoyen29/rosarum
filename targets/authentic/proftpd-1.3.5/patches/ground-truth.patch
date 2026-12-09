@@ -1,5 +1,5 @@
---- backdoored/proftpd/contrib/mod_copy.c	2025-04-20 10:54:03.000000000 +0200
-+++ ./mod_copy.c	2025-04-20 11:09:46.325065354 +0200
+--- a/contrib/mod_copy.c	2025-04-20 10:54:03.000000000 +0200
++++ b/contrib/mod_copy.c	2025-04-20 11:09:46.325065354 +0200
 @@ -27,6 +27,8 @@
   * For more information contact TJ Saunders <tj@castaglia.org>.
   */

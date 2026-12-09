@@ -16,30 +16,27 @@ ground-truth: $(GROUND_TRUTH_TARGET)
 $(SAFE_TARGET): $(ORIGINAL_REPO)
 	mkdir -p ./safe
 	rm -rf ./safe/proftpd-1.3.5/
-	tar xvf ./original/proftpd-1.3.5.tar.gz -C ./safe/
-	patch ./safe/proftpd-1.3.5/src/main.c ./patches/rosa_main.c.patch
+	cp -r ./original ./safe/proftpd-1.3.5
 	cd ./safe/proftpd-1.3.5 && CC=gcc LD=gcc ./configure
 	CC=gcc LD=gcc make -C ./safe/proftpd-1.3.5
-	cp ./safe/proftpd-1.3.5/proftpd ./safe/proftpd.ori
+	cp ./safe/proftpd-1.3.5/proftpd ./safe/proftpd
 
 $(BACKDOORED_TARGET): $(ORIGINAL_REPO)
 	mkdir -p ./backdoored
 	rm -rf ./backdoored/proftpd-1.3.5/
-	tar xvf ./original/proftpd-1.3.5.tar.gz -C ./backdoored/
-	patch ./backdoored/proftpd-1.3.5/src/main.c ./patches/rosa_main.c.patch
+	cp -r ./original ./backdoored/proftpd-1.3.5
 	cd ./backdoored/proftpd-1.3.5 && CC=gcc LD=gcc ./configure --with-modules=mod_copy
 	CC=gcc LD=gcc make -C ./backdoored/proftpd-1.3.5
-	cp ./backdoored/proftpd-1.3.5/proftpd ./backdoored/proftpd.ori
+	cp ./backdoored/proftpd-1.3.5/proftpd ./backdoored/proftpd
 
 $(GROUND_TRUTH_TARGET): $(ORIGINAL_REPO) patches/ground-truth.patch
 	mkdir -p ./ground-truth
 	rm -rf ./ground-truth/proftpd-1.3.5/
-	tar xvf ./original/proftpd-1.3.5.tar.gz -C ./ground-truth/
-	patch ./ground-truth/proftpd-1.3.5/src/main.c ./patches/rosa_main.c.patch
-	patch ./ground-truth/proftpd-1.3.5/contrib/mod_copy.c ./patches/ground_truth-mod_copy.c.patch
+	cp -r ./original ./ground-truth/proftpd-1.3.5
+	cd ./ground-truth/proftpd-1.3.5 && patch -p1 < ../../patches/ground-truth.patch
 	cd ./ground-truth/proftpd-1.3.5 && CC=gcc LD=gcc ./configure --with-modules=mod_copy
 	CC=gcc LD=gcc make -C ./ground-truth/proftpd-1.3.5
-	cp ./ground-truth/proftpd-1.3.5/proftpd ./ground-truth/proftpd.ori
+	cp ./ground-truth/proftpd-1.3.5/proftpd ./ground-truth/proftpd
 
 clean:
 	rm -rf safe/ backdoored/ ground-truth/
