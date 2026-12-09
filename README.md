@@ -38,6 +38,7 @@ The benchmarks are also split into two large categories:
 | [PHP]              | HTTP request with secret field value enables command execution |
 | [ProFTPD]          | Secret FTP command leads to root shell                         |
 | [vsFTPd]           | FTP usernames containing `":)"` lead to root shell             |
+| [proftpd-1.3.5]    | Unchecked authentication in a module used to move files in the filesystem |
 
 #### Synthetic backdoor benchmarks
 
@@ -240,3 +241,4 @@ When citing the actual repository/dataset itself, use [CITATION.cff](./CITATION.
 [tenda]: ./targets/authentic/tenda-w302r-httpd/
 [vsftpd]: ./targets/authentic/vsftpd-2.3.4/
 [vsftpd-3.0.5]: ./targets/synthetic/vsftpd-3.0.5/
+[proftpd-1.3.5]: ./targets/authentic/proftpd-1.3.5/
