@@ -15,6 +15,8 @@ jobs:
         uses: docker/setup-qemu-action@v3
         with:
           platforms: armhf
+      - name: Apply ARMhf patch
+        run: patch -p1 < platforms/arm-linux-gnueabihf.patch
       - name: Run build in ARMhf container
         run: |
           docker run --rm \
