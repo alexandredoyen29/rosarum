@@ -17,28 +17,8 @@ jobs:
           platforms: armhf
       - name: Apply ARMhf patch
         run: patch -p1 < platforms/arm-linux-gnueabihf.patch
-      - name: Run build in ARMhf container
+      - name: Build container
+        run: docker build -t rosarum-armhf:ci . -f Dockerfile-minimal --network "host" --platform "linux/armhf" --no-cache
+      - name: Build and check targets
         run: |
-          docker run --rm \
-            --platform linux/arm64 \
-            -v "$PWD:/workspace" \
-            -w /workspace \
-            ubuntu:22.04 \
-            bash -c '
-              set -e
-
-              apt-get update
-              DEBIAN_FRONTEND=noninteractive apt-get install -y \
-                autoconf autogen automake bison \
-                build-essential cmake libasound2-dev libboost-all-dev \
-                libbrotli-dev libbz2-dev libcap-dev libdeflate-dev \
-                libflac-dev libharfbuzz-dev libjbig-dev libjpeg-dev \
-                liblerc-dev liblcms2-dev liblzma-dev libmp3lame-dev \
-                libmpg123-dev libogg-dev libopenjp2-7-dev libopus-dev \
-                libpam-dev libsqlite3-dev libssl-dev libtiff-dev libtool \
-                libvorbis-dev libwebp-dev libxml2-dev libzstd-dev \
-                netcat-traditional pkg-config re2c zip tclsh
-
-              make --directory=./targets/ all
-              make --question --directory=./targets/ all
-            '
+          docker run rosarum-armhf:ci "make all && make --question all"
