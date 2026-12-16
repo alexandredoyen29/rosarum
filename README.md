@@ -61,6 +61,7 @@ The benchmarks are also split into two large categories:
 | [qmail-1.06\_\_secret-command][qmail-1.06__secret-command]                     | A secret command bypasses authentication                             |
 | [qmail-1.06\_\_unchecked-authentication][qmail-1.06__unchecked-authentication] | A privileged command disables authentication                         |
 | [qmail-1.06\_\_hidden-feature][qmail-1.06__hidden-feature]                     | A valid command with a secret argument launches a reverse-shell      |
+| [cyrus-imapd-3.12.1][cyrus-imapd-3.12.1] | Login as a specific username launches a reverse-shell |
 
 ## Installation
 
@@ -242,3 +243,4 @@ When citing the actual repository/dataset itself, use [CITATION.cff](./CITATION.
 [tenda]: ./targets/authentic/tenda-w302r-httpd/
 [vsftpd]: ./targets/authentic/vsftpd-2.3.4/
 [vsftpd-3.0.5]: ./targets/synthetic/vsftpd-3.0.5/
+[cyrus-imapd-3.12.1]: ./targets/synthetic/cyrus-imapd-3.12.1/
