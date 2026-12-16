@@ -55,11 +55,13 @@ setup: $(SAFE_TARGET)
 	useradd -g mail cyrus
 	chown cyrus:mail /var/lib/cyrus/
 	./safe/cyrus-imapd-3.12.1/root/sbin/ctl_cyrusdb -r
+	make -C ./misc harness.so
 
 teardown:
 	rm -f /etc/imapd.conf
 	rm -f /etc/cyrus.conf
 	rm -rf /var/lib/cyrus
 	userdel cyrus || true
+	make -C ./misc clean
 
 .PHONY: clean all safe backdoored ground-truth setup teardown
