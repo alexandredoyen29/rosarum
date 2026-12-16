@@ -29,30 +29,38 @@ The benchmarks are also split into two large categories:
 
 #### Authentic backdoor benchmarks
 
-| Name               | Backdoor description                                           |
-| ------------------ | -------------------------------------------------------------- |
-| [Belkin]           | HTTP request with secret URL value leads to web shell          |
-| [D-Link][dlink]    | HTTP request with secret field value bypasses authentication   |
-| [Linksys][scfgmgr] | Packet with specific payload enables memory read/write         |
-| [Tenda]            | Packet with specific payload enables command execution         |
-| [PHP]              | HTTP request with secret field value enables command execution |
-| [ProFTPD]          | Secret FTP command leads to root shell                         |
-| [vsFTPd]           | FTP usernames containing `":)"` lead to root shell             |
+| Name               | Backdoor description                                                      |
+| ------------------ | ------------------------------------------------------------------------- |
+| [Belkin]           | HTTP request with secret URL value leads to web shell                     |
+| [D-Link][dlink]    | HTTP request with secret field value bypasses authentication              |
+| [Linksys][scfgmgr] | Packet with specific payload enables memory read/write                    |
+| [Tenda]            | Packet with specific payload enables command execution                    |
+| [PHP]              | HTTP request with secret field value enables command execution            |
+| [proftpd-1.3.3c]   | Secret FTP command leads to root shell                                    |
+| [vsFTPd]           | FTP usernames containing `":)"` lead to root shell                        |
+| [proftpd-1.3.5]    | Unchecked authentication in a module used to move files in the filesystem |
 
 #### Synthetic backdoor benchmarks
 
-| Name                   | Backdoor description                                                 |
-| ---------------------- | -------------------------------------------------------------------- |
-| [sudo]                 | Hardcoded credentials bypass authentication                          |
-| [libpng]               | Secret image metadata values enable command execution                |
-| [libsndfile]           | Secret sound file metadata value triggers home directory encryption  |
-| [libtiff]              | Secret image metadata value enables command execution                |
-| [libxml2]              | Secret XML node format enables command execution                     |
-| [Lua]                  | Specific string values in script enable reading from filesystem      |
-| [OpenSSL]              | Secret bignum exponentiation string enables command execution        |
-| [PHP][php-unserialize] | Specific string values in serialized object enable command execution |
-| [Poppler]              | Secret comment character in PDF enables command execution            |
-| [SQLite3]              | Secret SQL keyword enables removal of home directory                 |
+| Name                                                                           | Backdoor description                                                 |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| [sudo]                                                                         | Hardcoded credentials bypass authentication                          |
+| [libpng]                                                                       | Secret image metadata values enable command execution                |
+| [libsndfile]                                                                   | Secret sound file metadata value triggers home directory encryption  |
+| [libtiff]                                                                      | Secret image metadata value enables command execution                |
+| [libxml2]                                                                      | Secret XML node format enables command execution                     |
+| [Lua]                                                                          | Specific string values in script enable reading from filesystem      |
+| [OpenSSL]                                                                      | Secret bignum exponentiation string enables command execution        |
+| [PHP][php-unserialize]                                                         | Specific string values in serialized object enable command execution |
+| [Poppler]                                                                      | Secret comment character in PDF enables command execution            |
+| [SQLite3]                                                                      | Secret SQL keyword enables removal of home directory                 |
+| [VsFTPd 3.0.5][vsftpd-3.0.5]                                                   | Hard-coded username and password bypass authentication               |
+| [qmail-1.06\_\_hard-coded-credentials][qmail-1.06__hard-coded-credentials]     | Hard-coded username and password bypass authentication               |
+| [qmail-1.06\_\_authentication-bypass][qmail-1.06__authentication-bypass]       | Chaining 5 $\\times$ valid commands bypass authentication            |
+| [qmail-1.06\_\_secret-username][qmail-1.06__secret-username]                   | A secret username bypasses authentication                            |
+| [qmail-1.06\_\_secret-command][qmail-1.06__secret-command]                     | A secret command bypasses authentication                             |
+| [qmail-1.06\_\_unchecked-authentication][qmail-1.06__unchecked-authentication] | A privileged command disables authentication                         |
+| [qmail-1.06\_\_hidden-feature][qmail-1.06__hidden-feature]                     | A valid command with a secret argument launches a reverse-shell      |
 
 ## Installation
 
@@ -220,9 +228,17 @@ When citing the actual repository/dataset itself, use [CITATION.cff](./CITATION.
 [php]: ./targets/authentic/php-8.1.0-dev/
 [php-unserialize]: ./targets/synthetic/php-8.0.20/
 [poppler]: ./targets/synthetic/poppler-21.07.0/
-[proftpd]: ./targets/authentic/proftpd-1.3.3c/
+[proftpd-1.3.3c]: ./targets/authentic/proftpd-1.3.3c/
+[proftpd-1.3.5]: ./targets/authentic/proftpd-1.3.5/
+[qmail-1.06__authentication-bypass]: ./targets/synthetic/qmail-1.06__authentication-bypass/
+[qmail-1.06__hard-coded-credentials]: ./targets/synthetic/qmail-1.06__hard-coded-credentials/
+[qmail-1.06__hidden-feature]: ./targets/synthetic/qmail-1.06__hidden-feature/
+[qmail-1.06__secret-command]: ./targets/synthetic/qmail-1.06__secret-command/
+[qmail-1.06__secret-username]: ./targets/synthetic/qmail-1.06__secret-username/
+[qmail-1.06__unchecked-authentication]: ./targets/synthetic/qmail-1.06__unchecked-authentication/
 [scfgmgr]: ./targets/authentic/linksys-openwag200g-scfgmgr/
 [sqlite3]: ./targets/synthetic/sqlite3-3.37.0/
 [sudo]: ./targets/synthetic/sudo-1.9.15p5/
 [tenda]: ./targets/authentic/tenda-w302r-httpd/
 [vsftpd]: ./targets/authentic/vsftpd-2.3.4/
+[vsftpd-3.0.5]: ./targets/synthetic/vsftpd-3.0.5/
