@@ -514,8 +514,8 @@
  	cp -r ./original/* ./safe/cyrus-imapd-3.12.1
  	cd ./safe/cyrus-imapd-3.12.1/ && \
  		autoreconf -i && \
--		./configure --prefix=$(PWD)/safe/cyrus-imapd-3.12.1/root --enable-static=yes --enable-shared=no && \
-+		./configure --host=arm-linux-gnueabihf --prefix=$(PWD)/safe/cyrus-imapd-3.12.1 --enable-static=yes --enable-shared=no && \
+-		./configure --prefix=${CURDIR}/safe/cyrus-imapd-3.12.1/root --enable-static=yes --enable-shared=no && \
++		./configure --host=arm-linux-gnueabihf --prefix=${CURDIR}/safe/cyrus-imapd-3.12.1 --enable-static=yes --enable-shared=no && \
  		make && \
  		make install && \
  		cp ./root/libexec/imapd ../imapd
@@ -523,8 +523,8 @@
  	cd ./backdoored/cyrus-imapd-3.12.1/ && \
  		patch -p1 < ../../patches/backdoored.patch && \
  		autoreconf -i && \
--		./configure --prefix=$(PWD)/backdoored/cyrus-imapd-3.12.1/root --enable-static=yes --enable-shared=no && \
-+		./configure --host=arm-linux-gnueabihf --prefix=$(PWD)/ground-truth/cyrus-imapd-3.12.1 --enable-static=yes --enable-shared=no && \
+-		./configure --prefix=${CURDIR}/backdoored/cyrus-imapd-3.12.1/root --enable-static=yes --enable-shared=no && \
++		./configure --host=arm-linux-gnueabihf --prefix=${CURDIR}/ground-truth/cyrus-imapd-3.12.1 --enable-static=yes --enable-shared=no && \
  		make && \
  		make install && \
  		cp ./root/libexec/imapd ../imapd
@@ -532,8 +532,8 @@
  	cd ./ground-truth/cyrus-imapd-3.12.1/ && \
  		patch -p1 < ../../patches/ground-truth.patch && \
  		autoreconf -i && \
--		./configure --prefix=$(PWD)/ground-truth/cyrus-imapd-3.12.1/root --enable-static=yes --enable-shared=no && \
-+		./configure --host=arm-linux-gnueabihf --prefix=$(PWD)/ground-truth/cyrus-imapd-3.12.1 --enable-static=yes --enable-shared=no && \
+-		./configure --prefix=${CURDIR}/ground-truth/cyrus-imapd-3.12.1/root --enable-static=yes --enable-shared=no && \
++		./configure --host=arm-linux-gnueabihf --prefix=${CURDIR}/ground-truth/cyrus-imapd-3.12.1 --enable-static=yes --enable-shared=no && \
  		make && \
  		make install && \
  		cp ./root/libexec/imapd ../imapd
